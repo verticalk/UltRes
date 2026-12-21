@@ -2,7 +2,7 @@
 
 **UltRes** is a lightweight, locally-runnable AI that performs like a flagship model on a user's specific request by aggressively researching the web, building a disk-backed knowledge store for that exact task, and reasoning over it with a small agentic model — cheap, private, and dynamic.
 
-The base model is [Qwen3.8-27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF) (Apache 2.0), a 27B dense model with hybrid attention (16/64 full attention + 48 Gated DeltaNet linear attention) that fits 64K context in 8GB VRAM with q4_0 KV cache. v1.6 ships as a deep research pipeline with iterative planning, smarter code extraction, adaptive clustering, compile+test verification, HumanEval/MMLU benchmarking, and thinking-mode prompts; v1.5+/v2 add the custom UltRes checkpoints trained on accumulated agent trajectories.
+The base model is a small lightweight ultrafast model (Apache 2.0), a 27B dense model with hybrid attention (16/64 full attention + 48 Gated DeltaNet linear attention) that fits 64K context in 8GB VRAM with q4_0 KV cache. v1.6 ships as a deep research pipeline with iterative planning, smarter code extraction, adaptive clustering, compile+test verification, HumanEval/MMLU benchmarking, and thinking-mode prompts; v1.5+/v2 add the custom UltRes checkpoints trained on accumulated agent trajectories.
 
 ## Why UltRes
 
@@ -29,7 +29,7 @@ pip install llama-cpp-python==0.3.35 --extra-index-url https://abetlen.github.io
 pip install nvidia-cuda-runtime-cu12==12.4.127 nvidia-cublas-cu12==12.4.5.8 nvidia-cuda-nvrtc-cu12==12.4.127
 ```
 
-This gives ~7.9 tokens/sec with Qwen3.8-27B on an RTX 4060 Ti 8GB (50/65 GPU layers, flash attn, q4_0 KV cache, 64K context). Legacy Qwen2.5-7B gives ~43.6 tokens/sec.
+This gives ~7.9 tokens/sec with the current model on an RTX 4060 Ti 8GB (50/65 GPU layers, flash attn, q4_0 KV cache, 64K context). The legacy 7B model gives ~43.6 tokens/sec.
 
 ## Search backend setup
 
@@ -162,9 +162,9 @@ This is the [MemGPT/Letta](https://github.com/cpacker/MemGPT) pattern + the DR-V
 |---|---|---|
 | **v1.2** | Deep research pipeline: bulk crawl 2000+ pages, gap detection, two-pass implementation, live streaming, 64K YaRN context | Your hardware (no training) |
 | **v1.4** | Bug fixes, optimization, v1.5 readiness: ModelManager, httpx-first fetch, disk persistence, unified trajectories, training-ready export | Your hardware (no training) |
-| **v1.5** | Qwen3.8-27B single-model upgrade, hybrid attention, q4_0 KV cache, thinking mode, clustering bottleneck fix | Your hardware (no training) |
+| **v1.5** | Single-model upgrade to a small lightweight ultrafast model, hybrid attention, q4_0 KV cache, thinking mode, clustering bottleneck fix | Your hardware (no training) |
 | **v1.6** (this release) | 10 pipeline improvements: iterative planner, smarter code extraction, adaptive clustering, compile+test verification, HumanEval/MMLU benchmark, query diversification, depth-aware gaps, adaptive tokens | Your hardware (no training) |
-| **v1.5+** | QLoRA-specialize Qwen3.8-27B on accumulated UltRes agent trajectories → `UltRes-Base-27B` | Kaggle free T4×2 (30 hrs/week) |
+| **v1.5+** | QLoRA-specialize the base model on accumulated UltRes agent trajectories → `UltRes-Base-27B` | Kaggle free T4×2 (30 hrs/week) |
 | **v2** | Full fine-tune + YaRN long-context extension (64K→256K) → `UltRes-Base-27B-Long` + per-project LoRA cache training | Vultr $250 free A100 80GB credits (~68 hrs) |
 | Future | Continued pretraining; UltRes Lite (4B); shared adapter hub | NVIDIA Inception credits (optional) |
 
@@ -209,4 +209,4 @@ ultres/
 
 ## License
 
-Apache 2.0 (matches the Qwen3.8 base model license).
+Apache 2.0 (matches the base model license).
